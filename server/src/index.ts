@@ -25,6 +25,7 @@ import oauthRoutes from "./routes/oauth.js";
 import mcpRoutes from "./routes/mcp.js";
 import oauthMetadataRoutes from "./routes/oauth-metadata.js";
 import setupRoutes from "./routes/setup.js";
+import robotsRoutes from "./routes/robots.js";
 
 const app = new Hono();
 
@@ -58,6 +59,7 @@ app.route("/mcp", mcpRoutes);
 app.route("/.well-known", oauthMetadataRoutes);
 app.route("/setup.md", setupRoutes);
 app.route("/skill.md", skillRoutes);
+app.route("/robots.txt", robotsRoutes);
 
 app.get("/api/health", (c) => c.json({ ok: true }));
 
